@@ -14,7 +14,12 @@ def sts_connect():
         raise Exception("DEEPGARM_API_KEY not found")
 
     sts_ws = websockets.connect(
-        "wss://agent.depgram.com/v1/afent/converse"
+        "wss://agent.depgram.com/v1/afent/converse",
+        subprotocols=["token",api_key]
 
     )
+    return sts_ws
 
+def load_config():
+    with open("config.json", "r") as f:
+        return json.load(f)
